@@ -92,30 +92,38 @@ export default function ConsultationSection() {
                 Have questions or ready to bring your dream space to life? Reach out to our design concierge for
                 tailored guidance and an in-person studio appointment.
               </p>
-              <div className="space-y-3.5 pt-2 sm:pt-4 font-body-sm text-body-sm">
-                <div className="flex items-start gap-3 p-3.5 sm:p-4 bg-surface-charcoal border border-border-champagne-subtle">
+              <div className="space-y-4 sm:space-y-5 pt-3 sm:pt-4 text-sm sm:text-[14.5px]">
+                <div className="flex items-start gap-3.5">
                   <MapPin className="w-5 h-5 text-[#A6A182] mt-0.5 shrink-0" />
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-white font-medium block">Office Address:</span>
-                    <span className="text-[#c5c5cb]">
+                    <span className="text-zinc-300 leading-relaxed block mt-0.5">
                       5th Floor, Summit Building, Vibhuti Khand, Gomti Nagar, Lucknow, UP - 226010
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 p-3.5 sm:p-4 bg-surface-charcoal border border-border-champagne-subtle">
-                  <Phone className="w-5 h-5 text-[#A6A182] shrink-0" />
-                  <div>
+
+                <div className="flex items-start gap-3.5">
+                  <Phone className="w-5 h-5 text-[#A6A182] mt-0.5 shrink-0" />
+                  <div className="min-w-0">
                     <span className="text-white font-medium block">Direct Studio Line:</span>
-                    <a className="text-white hover:underline" href="tel:+919324241800">
+                    <a
+                      className="text-zinc-300 hover:text-white hover:underline transition-colors block mt-0.5"
+                      href="tel:+919324241800"
+                    >
                       +91 9324241800
                     </a>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 p-3.5 sm:p-4 bg-surface-charcoal border border-border-champagne-subtle">
-                  <Mail className="w-5 h-5 text-[#A6A182] shrink-0" />
-                  <div>
+
+                <div className="flex items-start gap-3.5">
+                  <Mail className="w-5 h-5 text-[#A6A182] mt-0.5 shrink-0" />
+                  <div className="min-w-0">
                     <span className="text-white font-medium block">Inquiry Email:</span>
-                    <a className="text-[#c5c5cb] hover:text-white" href="mailto:interior@studio24byshreya.com">
+                    <a
+                      className="text-zinc-300 hover:text-white hover:underline transition-colors block mt-0.5"
+                      href="mailto:interior@studio24byshreya.com"
+                    >
                       interior@studio24byshreya.com
                     </a>
                   </div>

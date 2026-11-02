@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Montserrat, Alex_Brush } from 'next/font/google';
 import './globals.css';
+import ScrollToTop from '@/components/ScrollToTop';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -65,6 +66,7 @@ export default function RootLayout({
         className={`${montserrat.variable} ${alexBrush.variable} font-sans bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen relative`}
       >
         {children}
+        <ScrollToTop />
       </body>
     </html>
   );

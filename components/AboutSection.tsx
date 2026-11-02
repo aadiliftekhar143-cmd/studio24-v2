@@ -110,7 +110,7 @@ export default function AboutSection() {
     >
       <div className="max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 xl:gap-14 items-center">
-          
+
           {/* ========================================================
               Left Column: Exact Reference Image Box & Hover Interaction
               (.pxl-image-box .pxl-image-box3)
@@ -126,11 +126,10 @@ export default function AboutSection() {
 
                 {/* Decorative Hatched Pattern 1: reveal-one (Bottom-Left) */}
                 <div
-                  className={`absolute -left-3 sm:-left-5 -bottom-16 sm:-bottom-20 z-[1] transition-all duration-500 ease-in-out ${
-                    isHovered
-                      ? 'opacity-0 translate-x-5 -translate-y-24'
-                      : 'opacity-100 translate-x-0 translate-y-0'
-                  }`}
+                  className={`absolute -left-3 sm:-left-5 -bottom-16 sm:-bottom-20 z-[1] transition-all duration-500 ease-in-out ${isHovered
+                    ? 'opacity-0 translate-x-5 -translate-y-24'
+                    : 'opacity-100 translate-x-0 translate-y-0'
+                    }`}
                   style={{ width: '130px', height: '235px' }}
                 >
                   <DecorativeHatchPattern className="w-full h-full object-contain" />
@@ -138,11 +137,10 @@ export default function AboutSection() {
 
                 {/* Decorative Hatched Pattern 2: reveal-two (Top-Right) */}
                 <div
-                  className={`absolute -right-3 sm:-right-5 top-5 sm:top-7 z-[1] transition-all duration-500 ease-in-out ${
-                    isHovered
-                      ? 'opacity-0 -translate-x-5'
-                      : 'opacity-100 translate-x-0'
-                  }`}
+                  className={`absolute -right-3 sm:-right-5 top-5 sm:top-7 z-[1] transition-all duration-500 ease-in-out ${isHovered
+                    ? 'opacity-0 -translate-x-5'
+                    : 'opacity-100 translate-x-0'
+                    }`}
                   style={{ width: '130px', height: '235px' }}
                 >
                   <DecorativeHatchPattern className="w-full h-full object-contain" />
@@ -152,9 +150,8 @@ export default function AboutSection() {
                     Normal: pr-16 sm:pr-20
                     Hover: pr-0 (smoothly expands to 100% full width) */}
                 <div
-                  className={`relative z-[2] transition-all duration-500 ease-in-out ${
-                    isHovered ? 'pr-0' : 'pr-14 sm:pr-20'
-                  }`}
+                  className={`relative z-[2] transition-all duration-500 ease-in-out ${isHovered ? 'pr-0' : 'pr-14 sm:pr-20'
+                    }`}
                 >
                   <div className="relative w-full aspect-[736/885] overflow-hidden rounded-[2px] shadow-[0_15px_40px_rgba(0,0,0,0.7)] border border-white/10 bg-[#121214]">
                     <Image
@@ -172,11 +169,10 @@ export default function AboutSection() {
                     Normal: opacity-100 translate-y-0 scale-100
                     Hover: opacity-0 -translate-y-5 scale-50 */}
                 <div
-                  className={`absolute right-0 bottom-[-55px] xs:bottom-[-68px] sm:bottom-[-85px] lg:bottom-[-95px] pl-14 sm:pl-20 z-[3] w-full transition-all duration-500 ease-in-out ${
-                    isHovered
-                      ? 'opacity-0 -translate-y-5 scale-50 pointer-events-none'
-                      : 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
-                  }`}
+                  className={`absolute right-0 bottom-[-55px] xs:bottom-[-68px] sm:bottom-[-85px] lg:bottom-[-95px] pl-14 sm:pl-20 z-[3] w-full transition-all duration-500 ease-in-out ${isHovered
+                    ? 'opacity-0 -translate-y-5 scale-50 pointer-events-none'
+                    : 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
+                    }`}
                 >
                   <div className="relative w-full aspect-[735/900] overflow-hidden rounded-[2px] shadow-[0_25px_50px_rgba(0,0,0,0.85)] border border-white/15 bg-[#121214]">
                     <Image
@@ -199,15 +195,14 @@ export default function AboutSection() {
               (SplitText / skewInRight)
               ======================================================== */}
           <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center">
-            
+
             {/* Eyebrow Subtitle */}
             <div className="overflow-hidden mb-2 sm:mb-2.5">
               <p
-                className={`text-xs sm:text-[13px] text-zinc-300 font-medium tracking-normal transition-all duration-700 ease-out ${
-                  isVisible
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-4'
-                }`}
+                className={`text-xs sm:text-[13px] text-zinc-300 font-medium tracking-normal transition-all duration-700 ease-out ${isVisible
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-4'
+                  }`}
                 style={{ transitionDelay: '100ms' }}
               >
                 Best Interior Designer in Lucknow
@@ -217,25 +212,23 @@ export default function AboutSection() {
             {/* Main Title: ABOUT STUDIO24 (Masked slide-up + skew reveal) */}
             <div className="overflow-hidden mb-4 sm:mb-5">
               <h2
-                className={`font-sans text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] leading-none text-white tracking-tight font-bold uppercase transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isVisible
-                    ? 'opacity-100 translate-y-0 [clip-path:inset(0_0_0_0)]'
-                    : 'opacity-0 translate-y-full [clip-path:inset(0_0_0_100%)]'
-                }`}
+                className={`font-sans text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] leading-none text-white tracking-tight font-bold  transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible
+                  ? 'opacity-100 translate-y-0 [clip-path:inset(0_0_0_0)]'
+                  : 'opacity-0 translate-y-full [clip-path:inset(0_0_0_100%)]'
+                  }`}
                 style={{ transitionDelay: '200ms' }}
               >
-                ABOUT STUDIO24
+                About Studio24
               </h2>
             </div>
 
             {/* First Paragraph */}
             <div className="overflow-hidden mb-6 sm:mb-7">
               <p
-                className={`text-[13.5px] sm:text-[14.5px] lg:text-[15px] text-zinc-300 leading-relaxed font-normal max-w-xl transition-all duration-700 ease-out ${
-                  isVisible
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-6'
-                }`}
+                className={`text-[13.5px] sm:text-[14.5px] lg:text-[15px] text-zinc-300 leading-relaxed font-normal max-w-xl transition-all duration-700 ease-out ${isVisible
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-6'
+                  }`}
                 style={{ transitionDelay: '300ms' }}
               >
                 Studio24 projects are a testament to the power of good design and a deep understanding of space aesthetics. If you have refined taste and are looking for interior design in Lucknow, your search ends here.
@@ -244,29 +237,27 @@ export default function AboutSection() {
 
             {/* Second Heading: LET’S CREATE YOUR DREAM SPACE (Masked 2-line split reveal) */}
             <div className="overflow-hidden mb-4 sm:mb-5">
-              <h3 className="font-sans text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] leading-[1.15] text-white tracking-tight font-bold uppercase">
+              <h3 className="font-sans text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] leading-[1.15] text-white tracking-tight font-bold">
                 <span className="block overflow-hidden">
                   <span
-                    className={`block transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      isVisible
-                        ? 'opacity-100 translate-y-0'
-                        : 'opacity-0 translate-y-full'
-                    }`}
+                    className={`block transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible
+                      ? 'opacity-100 translate-y-0'
+                      : 'opacity-0 translate-y-full'
+                      }`}
                     style={{ transitionDelay: '400ms' }}
                   >
-                    LET’S CREATE YOUR
+                    Let's Create Your
                   </span>
                 </span>
                 <span className="block overflow-hidden">
                   <span
-                    className={`block transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      isVisible
-                        ? 'opacity-100 translate-y-0'
-                        : 'opacity-0 translate-y-full'
-                    }`}
+                    className={`block transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible
+                      ? 'opacity-100 translate-y-0'
+                      : 'opacity-0 translate-y-full'
+                      }`}
                     style={{ transitionDelay: '520ms' }}
                   >
-                    DREAM SPACE
+                    Dream Space
                   </span>
                 </span>
               </h3>
@@ -275,11 +266,10 @@ export default function AboutSection() {
             {/* Second Paragraph */}
             <div className="overflow-hidden mb-3.5 sm:mb-4">
               <p
-                className={`text-[13.5px] sm:text-[14.5px] lg:text-[15px] text-zinc-300 leading-relaxed font-normal max-w-xl transition-all duration-700 ease-out ${
-                  isVisible
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-6'
-                }`}
+                className={`text-[13.5px] sm:text-[14.5px] lg:text-[15px] text-zinc-300 leading-relaxed font-normal max-w-xl transition-all duration-700 ease-out ${isVisible
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-6'
+                  }`}
                 style={{ transitionDelay: '600ms' }}
               >
                 Gomti Nagar is one of the most developed and modern areas in Lucknow, and designing spaces here requires a deep understanding of contemporary styles and urban living needs. As an best interior designers in Gomti Nagar Lucknow, we create designs that perfectly match the premium lifestyle of this locality.
@@ -289,11 +279,10 @@ export default function AboutSection() {
             {/* Third Paragraph */}
             <div className="overflow-hidden mb-6 sm:mb-8">
               <p
-                className={`text-[13.5px] sm:text-[14.5px] lg:text-[15px] text-zinc-300 leading-relaxed font-normal max-w-xl transition-all duration-700 ease-out ${
-                  isVisible
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-6'
-                }`}
+                className={`text-[13.5px] sm:text-[14.5px] lg:text-[15px] text-zinc-300 leading-relaxed font-normal max-w-xl transition-all duration-700 ease-out ${isVisible
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-6'
+                  }`}
                 style={{ transitionDelay: '700ms' }}
               >
                 When it comes to creating stunning, functional, and personalized spaces, choosing the Best Interior Designers in Gomti Nagar can make all the difference. Studio24 by Shreya has established itself as a leading name in the field, offering innovative design solutions for both homes and offices across Lucknow. With a perfect balance of creativity and practicality, WorthSpace is redefining interiors in Gomti Nagar.
@@ -302,11 +291,10 @@ export default function AboutSection() {
 
             {/* Founder & Signature Unit */}
             <div
-              className={`flex items-center justify-between gap-4 max-w-xl transition-all duration-700 ease-out ${
-                isVisible
-                  ? 'opacity-100 translate-y-0'
-                  : 'opacity-0 translate-y-6'
-              }`}
+              className={`flex items-center justify-between gap-4 max-w-xl transition-all duration-700 ease-out ${isVisible
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 translate-y-6'
+                }`}
               style={{ transitionDelay: '800ms' }}
             >
               {/* S24 Monogram & Founder Label */}
