@@ -22,16 +22,22 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Hide scrollbars cleanly on html and body */
+  /* Hide scrollbars cleanly on html, body, and custom scrollbar-none containers */
   html,
-  body {
+  body,
+  .scrollbar-none,
+  .no-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
 
   html::-webkit-scrollbar,
-  body::-webkit-scrollbar {
+  body::-webkit-scrollbar,
+  .scrollbar-none::-webkit-scrollbar,
+  .no-scrollbar::-webkit-scrollbar {
     display: none;
+    width: 0px;
+    height: 0px;
   }
 }
 
