@@ -3,7 +3,7 @@
 A modern, production-grade, responsive serverless web application built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Lucide React**. Designed for high-performance deployment on **Vercel**, this atelier website represents the architectural monograph of **Studio24 by Shreya**, the premier luxury interior architecture firm located in Gomti Nagar, Lucknow.
 
 ---
-
+ 
 ## 🏛️ Brand & Architectural Identity
 
 - **Studio:** Studio24 by Shreya
