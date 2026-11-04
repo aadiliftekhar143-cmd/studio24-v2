@@ -118,10 +118,10 @@ export default function ServicesSection() {
 
                   {/* Gradient Overlay & Content */}
                   <div className="absolute inset-x-0 bottom-0 pt-20 sm:pt-24 pb-5 sm:pb-6 px-5 sm:px-7 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col justify-end">
-                    <span className="font-headline-xl text-3xl sm:text-4xl lg:text-5xl font-sans text-[#A6A182] font-semibold mb-1 select-none tracking-tight">
+                    <span className="font-headline-xl text-3xl sm:text-4xl lg:text-5xl font-sans text-[#A6A182] font-semibold mb-1.5 select-none tracking-tight block leading-none">
                       {item.number}
                     </span>
-                    <h3 className="font-body-lg text-base sm:text-lg lg:text-[19px] font-medium text-white leading-snug">
+                    <h3 className="font-body-lg text-base sm:text-lg lg:text-[19px] font-medium text-white leading-snug min-h-[44px] sm:min-h-[50px] lg:min-h-[56px] flex items-start">
                       {item.title}
                     </h3>
 

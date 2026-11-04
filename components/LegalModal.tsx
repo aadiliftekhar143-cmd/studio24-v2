@@ -47,10 +47,10 @@ export default function LegalModal({ type, onClose }: LegalModalProps) {
       aria-modal="true"
       aria-labelledby="legal-modal-title"
     >
-      <div className="relative w-full max-w-lg bg-surface-charcoal border border-white/20 p-5 sm:p-8 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-[#161617] border border-white/20 rounded-[24px] p-5 sm:p-8 shadow-2xl max-h-[88vh] overflow-y-auto">
         <button
           onClick={onClose}
-          className="absolute top-3.5 right-3.5 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center border border-white/20 text-white hover:text-primary hover:border-white transition-colors cursor-pointer"
+          className="absolute top-3.5 right-3.5 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center border border-white/20 text-white hover:text-primary hover:border-white transition-colors cursor-pointer"
           aria-label="Close dialog"
         >
           <X className="w-5 h-5" />
@@ -69,7 +69,7 @@ export default function LegalModal({ type, onClose }: LegalModalProps) {
         <div className="mt-6 pt-4 border-t border-white/10 flex justify-end">
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-6 py-3 min-h-[44px] bg-white text-black font-semibold text-xs uppercase tracking-wider hover:bg-zinc-200 transition-colors cursor-pointer text-center"
+            className="w-full sm:w-auto px-6 py-3 min-h-[44px] rounded-full bg-white text-black font-semibold text-xs uppercase tracking-wider hover:bg-zinc-200 transition-colors cursor-pointer text-center"
           >
             Acknowledge
           </button>

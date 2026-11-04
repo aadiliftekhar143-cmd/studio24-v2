@@ -38,7 +38,7 @@ export default function OverviewSection() {
         <div className="flex items-center justify-center w-full sm:w-auto px-4 sm:px-0">
           <a
             href="tel:+919324241800"
-            className="w-full sm:w-auto min-h-[44px] px-8 sm:px-9 py-3.5 bg-white text-black font-semibold text-xs sm:text-sm uppercase tracking-widest hover:bg-zinc-200 transition-all duration-300 shadow-[0_4px_25px_rgba(255,255,255,0.15)] flex items-center justify-center gap-2.5 sm:gap-3 group"
+            className="w-full sm:w-auto min-h-[44px] px-8 sm:px-9 py-3.5 rounded-full bg-white text-black font-semibold text-xs sm:text-sm uppercase tracking-widest hover:bg-zinc-200 transition-all duration-300 shadow-[0_4px_25px_rgba(255,255,255,0.15)] flex items-center justify-center gap-2.5 sm:gap-3 group"
           >
             <span>Call Now</span>
             <Phone className="w-4 h-4 group-hover:scale-110 transition-transform" />

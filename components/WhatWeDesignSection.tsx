@@ -154,39 +154,39 @@ export default function WhatWeDesignSection() {
         </div>
 
         {/* 12 Modern Categories Grid with Staggered Cascading Scroll Animation */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5 lg:gap-4 w-full text-left">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5 lg:gap-4 w-full text-left">
           {spaces.map((space, idx) => {
             const Icon = space.icon;
             return (
               <div
                 key={idx}
                 style={{
-                  transitionDelay: isVisible ? `${320 + idx * 40}ms` : '0ms',
+                  transitionDelay: isVisible ? `${320 + idx * 30}ms` : '0ms',
                 }}
-                className={`group relative overflow-hidden rounded-xl bg-gradient-to-br from-[#151518]/90 via-[#101013]/95 to-[#0b0b0e]/95 border border-white/[0.08] hover:border-[#A6A182]/50 p-4 sm:p-4.5 flex items-center gap-3.5 sm:gap-4 cursor-default transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,0,0,0.6),0_0_20px_rgba(166,161,130,0.1)] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                className={`group relative overflow-hidden rounded-[20px] sm:rounded-[22px] bg-gradient-to-br from-[#161619] via-[#121214] to-[#0e0e11] border border-white/[0.08] hover:border-white/25 p-3.5 sm:p-4.5 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5 lg:gap-4 cursor-default transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,0,0,0.6)] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                   }`}
               >
                 {/* Subtle Radial & Highlight Overlays */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-[#A6A182]/[0.05] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                <div className="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent group-hover:via-[#A6A182]/40 transition-colors duration-500 pointer-events-none" />
+                <div className="absolute top-0 left-3 right-3 sm:left-4 sm:right-4 h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent group-hover:via-[#A6A182]/40 transition-colors duration-500 pointer-events-none" />
 
                 {/* Modern Icon Container */}
-                <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover:border-[#A6A182]/40 group-hover:bg-[#A6A182]/10 transition-all duration-300 shadow-inner">
-                  <Icon className="w-5 h-5 text-[#A6A182] group-hover:scale-110 group-hover:text-[#c4be9d] transition-all duration-300" />
+                <div className="relative w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-[14px] bg-white/[0.03] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover:border-[#A6A182]/40 group-hover:bg-[#A6A182]/10 transition-all duration-300 shadow-inner">
+                  <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#A6A182] group-hover:scale-110 group-hover:text-[#c4be9d] transition-all duration-300" />
                 </div>
 
                 {/* Text Content */}
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-sans font-medium text-[15px] sm:text-[15.5px] text-zinc-100 tracking-tight leading-snug group-hover:text-white transition-colors truncate">
+                  <h3 className="font-sans font-medium text-[13px] sm:text-[15px] lg:text-[15.5px] text-zinc-100 tracking-tight leading-snug group-hover:text-white transition-colors">
                     {space.title}
                   </h3>
-                  <p className="font-sans font-normal text-[12px] sm:text-[12.5px] text-zinc-400 mt-0.5 leading-snug group-hover:text-zinc-300 transition-colors">
+                  <p className="font-sans font-normal text-[11px] sm:text-[12px] lg:text-[12.5px] text-zinc-400 mt-0.5 leading-snug group-hover:text-zinc-300 transition-colors">
                     {space.desc}
                   </p>
                 </div>
 
                 {/* Subtle Modern Arrow Indicator on Hover */}
-                <div className="shrink-0 text-zinc-600 group-hover:text-[#A6A182] opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-300">
+                <div className="shrink-0 text-zinc-600 group-hover:text-[#A6A182] opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-300 hidden sm:block">
                   {/* <ArrowUpRight className="w-4 h-4" /> */}
                 </div>
               </div>

@@ -136,7 +136,7 @@ export default function ConsultationSection() {
               <span className="font-label-caption text-label-caption text-[#A6A182] uppercase mb-2 block text-xs">
                 Studio Atelier Location
               </span>
-              <div className="w-full h-48 sm:h-56 border border-border-champagne-subtle relative overflow-hidden bg-surface-charcoal">
+              <div className="w-full h-48 sm:h-56 rounded-[20px] sm:rounded-[24px] border border-white/[0.08] relative overflow-hidden bg-[#161617] shadow-lg">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.2047144740227!2d81.0120606!3d26.8652363!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x81b870923d596069%3A0x6071e05e2577c8a5!2sStudio24%20by%20Shreya!5e0!3m2!1sen!2sin!4v1792654000251!5m2!1sen!2sin"
                   className="w-full h-full border-0"
@@ -150,8 +150,8 @@ export default function ConsultationSection() {
           </div>
 
           {/* Consultation Booking Form Card */}
-          <div className="lg:col-span-7 bg-surface-charcoal p-4 xs:p-6 sm:p-8 md:p-12 border border-border-champagne-subtle shadow-2xl relative">
-            <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-border-champagne-subtle mb-5 sm:mb-8">
+          <div className="lg:col-span-7 bg-[#161617]/95 rounded-[24px] sm:rounded-[32px] p-5 xs:p-7 sm:p-9 md:p-12 border border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.85)] relative">
+            <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-white/[0.08] mb-5 sm:mb-8">
               <h3 className="font-sans text-base xs:text-lg sm:text-xl md:text-2xl font-semibold text-white">
                 Request Complimentary Consultation
               </h3>
@@ -176,7 +176,7 @@ export default function ConsultationSection() {
                   <button
                     type="button"
                     onClick={() => setStatus('idle')}
-                    className="px-6 py-2.5 bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-zinc-200 transition-colors cursor-pointer"
+                    className="px-6 py-2.5 rounded-full bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-zinc-200 transition-colors cursor-pointer"
                   >
                     Submit Another Inquiry
                   </button>
@@ -335,7 +335,7 @@ export default function ConsultationSection() {
                 <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
                   <button
                     disabled={status === 'loading'}
-                    className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-black font-semibold text-xs sm:text-[12.5px] uppercase tracking-wider sm:tracking-widest min-h-[40px] sm:min-h-[42px] hover:bg-zinc-200 transition-all shadow-[0_2px_15px_rgba(255,255,255,0.12)] inline-flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+                    className="w-full sm:w-auto px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-black font-semibold text-xs sm:text-[12.5px] uppercase tracking-wider sm:tracking-widest min-h-[40px] sm:min-h-[42px] hover:bg-zinc-200 transition-all shadow-[0_2px_15px_rgba(255,255,255,0.12)] inline-flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
                     type="submit"
                   >
                     {status === 'loading' ? (

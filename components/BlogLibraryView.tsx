@@ -85,7 +85,7 @@ function ProgressiveBlogImage({
 // ---------------------------------------------------------------------------
 function BlogHeroSkeleton() {
   return (
-    <div className="mb-12 sm:mb-16 bg-[#121215] border border-white/[0.08] overflow-hidden animate-pulse">
+    <div className="mb-12 sm:mb-16 bg-[#121215] border border-white/[0.08] rounded-[24px] sm:rounded-[28px] overflow-hidden animate-pulse">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
         <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[220px] sm:min-h-[300px] bg-zinc-900 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-r from-zinc-900 via-zinc-800/60 to-zinc-900" />
@@ -116,7 +116,7 @@ function BlogHeroSkeleton() {
 // ---------------------------------------------------------------------------
 function BlogCardSkeleton() {
   return (
-    <div className="flex flex-col bg-[#121215] border border-white/[0.08] overflow-hidden animate-pulse">
+    <div className="flex flex-col bg-[#121215] border border-white/[0.08] rounded-[20px] sm:rounded-[24px] overflow-hidden animate-pulse">
       <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
         <div className="absolute inset-0 bg-gradient-to-r from-zinc-900 via-zinc-800/60 to-zinc-900" />
         <div className="absolute top-3 left-3">
@@ -324,7 +324,7 @@ export default function BlogLibraryView({
         <button
           type="button"
           onClick={() => handleCategorySelect('all')}
-          className={`px-3.5 sm:px-4 py-2 text-xs font-mono uppercase tracking-wider whitespace-nowrap min-h-[36px] flex items-center gap-2 transition-all duration-150 cursor-pointer ${
+          className={`px-4 sm:px-5 py-2 text-xs font-mono uppercase tracking-wider whitespace-nowrap min-h-[36px] rounded-full flex items-center gap-2 transition-all duration-150 cursor-pointer ${
             selectedCategory === 'all'
               ? 'bg-[#A6A182] text-black font-semibold shadow-[0_2px_12px_rgba(166,161,130,0.3)]'
               : 'text-zinc-400 hover:text-white bg-white/[0.02] border border-white/[0.08] hover:border-white/20'
@@ -352,7 +352,7 @@ export default function BlogLibraryView({
               key={cat.slug}
               type="button"
               onClick={() => handleCategorySelect(cat.slug)}
-              className={`px-3.5 sm:px-4 py-2 text-xs font-mono uppercase tracking-wider whitespace-nowrap min-h-[36px] flex items-center gap-2 transition-all duration-150 cursor-pointer ${
+              className={`px-4 sm:px-5 py-2 text-xs font-mono uppercase tracking-wider whitespace-nowrap min-h-[36px] rounded-full flex items-center gap-2 transition-all duration-150 cursor-pointer ${
                 isSelected
                   ? 'bg-[#A6A182] text-black font-semibold shadow-[0_2px_12px_rgba(166,161,130,0.3)]'
                   : 'text-zinc-400 hover:text-white bg-white/[0.02] border border-white/[0.08] hover:border-white/20'
@@ -389,7 +389,7 @@ export default function BlogLibraryView({
               <Link
                 href={`/blog/${featuredPost.slug}`}
                 prefetch={true}
-                className="group block relative bg-[#121215] border border-white/[0.08] hover:border-[#A6A182]/50 transition-all duration-300 overflow-hidden"
+                className="group block relative bg-[#121215] border border-white/[0.08] hover:border-white/20 rounded-[24px] sm:rounded-[28px] transition-all duration-300 overflow-hidden shadow-xl"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                   {/* Hero Image */}
@@ -465,7 +465,7 @@ export default function BlogLibraryView({
                 <button
                   type="button"
                   onClick={() => handleCategorySelect('all')}
-                  className="mt-4 px-4 py-2 text-xs font-mono uppercase tracking-wider bg-[#A6A182] text-black font-semibold hover:bg-[#b8b394] transition-colors cursor-pointer"
+                  className="mt-4 px-6 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider bg-[#A6A182] text-black font-semibold hover:bg-[#b8b394] transition-colors cursor-pointer"
                 >
                   View All Dispatches
                 </button>
@@ -478,7 +478,7 @@ export default function BlogLibraryView({
                       key={post.id}
                       href={`/blog/${post.slug}`}
                       prefetch={true}
-                      className="group flex flex-col bg-[#121215] border border-white/[0.08] hover:border-[#A6A182]/50 transition-all duration-300 overflow-hidden"
+                      className="group flex flex-col bg-[#121215] border border-white/[0.08] hover:border-white/20 rounded-[20px] sm:rounded-[24px] transition-all duration-300 overflow-hidden shadow-lg hover:-translate-y-1"
                     >
                       {/* Thumbnail with Shimmer Skeleton */}
                       <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
@@ -550,7 +550,7 @@ export default function BlogLibraryView({
                       type="button"
                       disabled={isLoadingMore}
                       onClick={handleLoadMore}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-white/[0.04] hover:bg-white/[0.08] text-white border border-white/10 hover:border-[#A6A182]/50 text-xs font-mono uppercase tracking-widest font-medium transition-all duration-200 cursor-pointer disabled:opacity-60"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-white border border-white/10 hover:border-[#A6A182]/50 text-xs font-mono uppercase tracking-widest font-medium transition-all duration-200 cursor-pointer disabled:opacity-60"
                     >
                       {isLoadingMore ? (
                         <>
@@ -573,12 +573,12 @@ export default function BlogLibraryView({
                         <button
                           type="button"
                           onClick={() => handlePageChange(safePage - 1)}
-                          className="px-3.5 py-2 text-xs font-mono uppercase tracking-wider text-zinc-300 hover:text-white bg-white/[0.03] border border-white/10 hover:border-[#A6A182]/50 transition-all flex items-center gap-1.5 cursor-pointer"
+                          className="px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider text-zinc-300 hover:text-white bg-white/[0.03] border border-white/10 hover:border-[#A6A182]/50 transition-all flex items-center gap-1.5 cursor-pointer"
                         >
                           <ArrowLeft className="w-3.5 h-3.5" /> Prev
                         </button>
                       ) : (
-                        <span className="px-3.5 py-2 text-xs font-mono uppercase tracking-wider text-zinc-600 bg-white/[0.01] border border-white/[0.05] cursor-not-allowed flex items-center gap-1.5">
+                        <span className="px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider text-zinc-600 bg-white/[0.01] border border-white/[0.05] cursor-not-allowed flex items-center gap-1.5">
                           <ArrowLeft className="w-3.5 h-3.5" /> Prev
                         </span>
                       )}
@@ -591,7 +591,7 @@ export default function BlogLibraryView({
                               key={pageNum}
                               type="button"
                               onClick={() => handlePageChange(pageNum)}
-                              className={`w-8 h-8 flex items-center justify-center text-xs font-mono transition-all cursor-pointer ${
+                              className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-mono transition-all cursor-pointer ${
                                 isActive
                                   ? 'bg-[#A6A182] text-black font-semibold'
                                   : 'text-zinc-400 hover:text-white hover:bg-white/[0.05] border border-transparent hover:border-white/10'
@@ -607,12 +607,12 @@ export default function BlogLibraryView({
                         <button
                           type="button"
                           onClick={() => handlePageChange(safePage + 1)}
-                          className="px-3.5 py-2 text-xs font-mono uppercase tracking-wider text-zinc-300 hover:text-white bg-white/[0.03] border border-white/10 hover:border-[#A6A182]/50 transition-all flex items-center gap-1.5 cursor-pointer"
+                          className="px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider text-zinc-300 hover:text-white bg-white/[0.03] border border-white/10 hover:border-[#A6A182]/50 transition-all flex items-center gap-1.5 cursor-pointer"
                         >
                           Next <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       ) : (
-                        <span className="px-3.5 py-2 text-xs font-mono uppercase tracking-wider text-zinc-600 bg-white/[0.01] border border-white/[0.05] cursor-not-allowed flex items-center gap-1.5">
+                        <span className="px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider text-zinc-600 bg-white/[0.01] border border-white/[0.05] cursor-not-allowed flex items-center gap-1.5">
                           Next <ArrowRight className="w-3.5 h-3.5" />
                         </span>
                       )}

@@ -263,7 +263,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           )}
 
           {/* Consultation CTA Banner */}
-          <div className="my-12 sm:my-16 p-6 xs:p-8 sm:p-12 border border-[#A6A182]/30 bg-[#121215] text-center space-y-3.5 sm:space-y-4">
+          <div className="my-12 sm:my-16 p-6 xs:p-8 sm:p-12 border border-white/[0.08] rounded-[24px] sm:rounded-[28px] bg-[#161617] text-center space-y-3.5 sm:space-y-4 shadow-xl">
             <span className="text-[10px] font-mono uppercase tracking-widest text-[#A6A182]">
               Atelier Consultation
             </span>
@@ -277,7 +277,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <div className="pt-2 flex justify-center">
               <Link
                 href="/#consultation-booking"
-                className="w-full sm:w-auto min-h-[44px] justify-center inline-flex items-center gap-2 px-6 py-3.5 bg-[#A6A182] text-black font-mono text-xs uppercase tracking-wider font-semibold hover:bg-[#b8b394] transition-colors text-center"
+                className="w-full sm:w-auto min-h-[44px] justify-center inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-black font-semibold text-xs uppercase tracking-wider hover:bg-zinc-200 transition-colors text-center"
               >
                 Book Design Consultation
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -311,7 +311,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <Link
                   key={related.id}
                   href={`/blog/${related.slug}`}
-                  className="group bg-[#121215] border border-white/[0.08] hover:border-[#A6A182]/50 p-6 flex flex-col justify-between transition-all duration-200"
+                  className="group bg-[#161617] border border-white/[0.08] hover:border-white/20 rounded-[20px] sm:rounded-[24px] p-6 flex flex-col justify-between transition-all duration-300 shadow-lg hover:-translate-y-1"
                 >
                   <div>
                     <span className="text-[10px] font-mono uppercase text-[#A6A182] block mb-2">

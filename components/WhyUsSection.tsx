@@ -154,7 +154,7 @@ export default function WhyUsSection() {
       {/* ========================================================
           SECTION HEADER: Eyebrow, Main Heading, Subtitle
           ======================================================== */}
-      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 mx-auto mb-10 sm:mb-14">
+      <div className="w-full px-6 md:px-8 mx-auto mb-10 sm:mb-14">
         <div className="max-w-3xl">
           <div className="flex items-center gap-3 mb-3">
             <span className="font-label-eyebrow text-label-eyebrow text-[#A6A182] uppercase tracking-[0.25em] font-semibold text-xs sm:text-sm">
@@ -178,6 +178,7 @@ export default function WhyUsSection() {
           - Aspect-square / squircle cards with rounded-[32px]
           - Clean, pristine visual imagery without badges
           - Apple typography: Bold title + muted description
+          - Balanced, comfortable gap for laptops and big screens
           ======================================================== */}
       <div
         ref={scrollerRef}
@@ -185,7 +186,7 @@ export default function WhyUsSection() {
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUpOrLeave}
         onMouseLeave={handleMouseUpOrLeave}
-        className="w-full flex gap-5 sm:gap-6 lg:gap-7 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none no-scrollbar [&::-webkit-scrollbar]:hidden px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 cursor-grab active:cursor-grabbing pb-2"
+        className="w-full flex gap-5 sm:gap-6 lg:gap-7 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none no-scrollbar [&::-webkit-scrollbar]:hidden px-6 md:px-8 scroll-pl-6 md:scroll-pl-8 cursor-grab active:cursor-grabbing pb-2"
         style={{
           scrollSnapType: 'x mandatory',
           WebkitOverflowScrolling: 'touch',
@@ -229,7 +230,7 @@ export default function WhyUsSection() {
       {/* ========================================================
           BOTTOM RIGHT CONTROLS: Apple Circular Chevron Buttons
           ======================================================== */}
-      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 mx-auto mt-8 sm:mt-12 flex items-center justify-end">
+      <div className="w-full px-6 md:px-8 mx-auto mt-8 sm:mt-12 flex items-center justify-end">
         <div className="flex items-center gap-2.5">
           <button
             onClick={scrollPrev}

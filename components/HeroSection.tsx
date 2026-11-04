@@ -6,7 +6,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero-section"
-      className="relative w-full min-h-[75vh] md:min-h-[520px] md:max-h-[680px] lg:min-h-[580px] lg:max-h-[740px] xl:min-h-[85vh] xl:max-h-none flex items-center justify-center -mt-20 pt-24 pb-12 sm:pt-28 sm:pb-14 md:pt-24 md:pb-14 lg:pt-28 lg:pb-16 overflow-hidden bg-transparent"
+      className="relative w-full min-h-[80vh] flex items-center justify-center -mt-20 pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-28 md:pb-16 lg:pt-32 lg:pb-20 overflow-hidden bg-transparent"
     >
       {/* Background Image with Cinematic Dark Vignette & Overlays */}
       <div className="absolute inset-0 z-0 select-none">
@@ -45,14 +45,14 @@ export default function HeroSection() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 md:gap-5 mt-6 sm:mt-9 w-full max-w-sm sm:max-w-none mx-auto px-2 relative z-20">
           <a
             href="#consultation-booking"
-            className="w-full sm:w-auto px-6 sm:px-8 md:px-9 py-3.5 bg-white text-black font-semibold text-xs md:text-sm uppercase tracking-wider sm:tracking-widest hover:bg-zinc-200 transition-all duration-300 shadow-[0_4px_25px_rgba(255,255,255,0.15)] flex items-center justify-center gap-2 group text-center relative z-20 min-h-[44px] whitespace-nowrap shrink-0"
+            className="w-full sm:w-auto px-7 sm:px-9 md:px-10 py-3.5 rounded-full bg-white text-black font-semibold text-xs md:text-sm uppercase tracking-wider sm:tracking-widest hover:bg-zinc-200 transition-all duration-300 shadow-[0_4px_25px_rgba(255,255,255,0.15)] flex items-center justify-center gap-2 group text-center relative z-20 min-h-[44px] whitespace-nowrap shrink-0"
           >
             <span className="whitespace-nowrap">Book Consultation</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
           </a>
           <a
             href="#portfolio-curation"
-            className="w-full sm:w-auto px-6 sm:px-8 md:px-9 py-3.5 bg-[#0e0e10]/80 backdrop-blur-sm border border-white/25 text-white font-semibold text-xs md:text-sm uppercase tracking-wider sm:tracking-widest hover:border-white hover:bg-white hover:text-black transition-all duration-300 flex items-center justify-center gap-2 group text-center shadow-lg relative z-20 min-h-[44px] whitespace-nowrap shrink-0"
+            className="w-full sm:w-auto px-7 sm:px-9 md:px-10 py-3.5 rounded-full bg-[#0e0e10]/80 backdrop-blur-sm border border-white/25 text-white font-semibold text-xs md:text-sm uppercase tracking-wider sm:tracking-widest hover:border-white hover:bg-white hover:text-black transition-all duration-300 flex items-center justify-center gap-2 group text-center shadow-lg relative z-20 min-h-[44px] whitespace-nowrap shrink-0"
           >
             <span className="whitespace-nowrap">Explore Portfolio</span>
             <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform shrink-0" />

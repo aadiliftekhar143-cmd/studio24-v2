@@ -153,7 +153,7 @@ export default function AboutSection() {
                   className={`relative z-[2] transition-all duration-500 ease-in-out ${isHovered ? 'pr-0' : 'pr-14 sm:pr-20'
                     }`}
                 >
-                  <div className="relative w-full aspect-[736/885] overflow-hidden rounded-[2px] shadow-[0_15px_40px_rgba(0,0,0,0.7)] border border-white/10 bg-[#121214]">
+                  <div className="relative w-full aspect-[736/885] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-white/[0.08] bg-[#121214]">
                     <Image
                       src="/studio24-about-back.jpg"
                       alt="Studio24 Interior Architecture Bedroom Design"
@@ -174,7 +174,7 @@ export default function AboutSection() {
                     : 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
                     }`}
                 >
-                  <div className="relative w-full aspect-[735/900] overflow-hidden rounded-[2px] shadow-[0_25px_50px_rgba(0,0,0,0.85)] border border-white/15 bg-[#121214]">
+                  <div className="relative w-full aspect-[735/900] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.9)] border border-white/[0.12] bg-[#121214]">
                     <Image
                       src="/studio24-about-front.jpg"
                       alt="Studio24 Luxury Suite Master Bedroom Design"

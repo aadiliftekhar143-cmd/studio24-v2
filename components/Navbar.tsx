@@ -128,7 +128,7 @@ export default function Navbar() {
           <Link
             href="/#consultation-booking"
             prefetch={true}
-            className="inline-flex items-center justify-center px-3.5 sm:px-5 xl:px-6 py-2.5 min-h-[40px] sm:min-h-[44px] bg-white text-black font-semibold text-[11px] sm:text-xs uppercase tracking-wider transition-all hover:bg-zinc-200 shadow-[0_2px_15px_rgba(255,255,255,0.12)] shrink-0 whitespace-nowrap"
+            className="inline-flex items-center justify-center px-4 sm:px-6 xl:px-7 py-2.5 min-h-[40px] sm:min-h-[44px] rounded-full bg-white text-black font-semibold text-[11px] sm:text-xs uppercase tracking-wider transition-all hover:bg-zinc-200 shadow-[0_2px_15px_rgba(255,255,255,0.12)] shrink-0 whitespace-nowrap"
           >
             <span className="sm:hidden">Book Consult</span>
             <span className="hidden sm:inline">Book Consultation</span>
@@ -137,7 +137,7 @@ export default function Navbar() {
           <button
             ref={buttonRef}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center border border-white/20 bg-white/[0.04] text-white hover:text-zinc-200 hover:border-white/40 transition-colors focus:outline-none focus:ring-1 focus:ring-white/50 shrink-0 cursor-pointer"
+            className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center border border-white/20 bg-white/[0.04] text-white hover:text-zinc-200 hover:border-white/40 transition-colors focus:outline-none focus:ring-1 focus:ring-white/50 shrink-0 cursor-pointer"
             aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             aria-expanded={mobileMenuOpen}
           >
@@ -187,7 +187,7 @@ export default function Navbar() {
               href="/#consultation-booking"
               prefetch={true}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center w-full min-h-[44px] py-3 bg-white text-black font-semibold text-xs uppercase tracking-widest hover:bg-zinc-200 transition-colors text-center"
+              className="flex items-center justify-center w-full min-h-[44px] py-3 rounded-full bg-white text-black font-semibold text-xs uppercase tracking-widest hover:bg-zinc-200 transition-colors text-center"
             >
               Book Consultation
             </Link>

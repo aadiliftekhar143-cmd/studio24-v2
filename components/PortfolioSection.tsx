@@ -221,8 +221,8 @@ export default function PortfolioSection() {
                     setCurrentIndex(idx);
                   }
                 }}
-                className={`showcase-slide shrink-0 w-[90vw] sm:w-[82vw] lg:w-[74vw] xl:w-[70vw] max-w-[1140px] aspect-[16/11] xs:aspect-[16/10] sm:aspect-[16/9] md:aspect-[1.85/1] rounded-xl sm:rounded-2xl overflow-hidden relative shadow-2xl transition-all duration-700 bg-surface-charcoal cursor-pointer ${
-                  isActive ? 'scale-[1.02] sm:scale-[1.03] z-20 is-active' : 'scale-[0.82] sm:scale-[0.80] z-10'
+                className={`showcase-slide shrink-0 w-[90vw] sm:w-[82vw] lg:w-[74vw] xl:w-[70vw] max-w-[1140px] aspect-[16/11] xs:aspect-[16/10] sm:aspect-[16/9] md:aspect-[1.85/1] rounded-[24px] sm:rounded-[32px] overflow-hidden relative shadow-[0_25px_60px_rgba(0,0,0,0.9)] border border-white/[0.08] transition-all duration-700 bg-[#161617] cursor-pointer ${
+                  isActive ? 'scale-[1.02] sm:scale-[1.03] z-20 is-active border-white/20' : 'scale-[0.82] sm:scale-[0.80] z-10 opacity-70 hover:opacity-90'
                 }`}
               >
                 <Image

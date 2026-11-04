@@ -88,37 +88,37 @@ export default async function BlogSection() {
               key={item.slug || idx}
               href={`/blog/${item.slug}`}
               prefetch={true}
-              className="group bg-surface-charcoal border border-border-champagne-subtle hover:border-white/30 transition-all overflow-hidden flex flex-col"
+              className="group rounded-[24px] sm:rounded-[28px] overflow-hidden bg-[#161617] border border-white/[0.08] hover:border-white/25 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.7)] flex flex-col hover:-translate-y-1.5"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-surface-container-low">
+              <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
                 <Image
                   src={item.image}
                   alt={item.alt}
                   fill
                   loading="lazy"
                   unoptimized={item.image.startsWith('http')}
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
               </div>
-              <div className="p-5 sm:p-6 md:p-8 flex flex-col justify-between flex-1">
+              <div className="p-5 sm:p-6 md:p-7 flex flex-col justify-between flex-1">
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between text-[#A6A182] font-label-caption text-label-caption">
-                    <span>{item.date}</span>
-                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 bg-white/[0.04] border border-white/10 text-zinc-300">
+                    <span className="text-xs text-zinc-400 font-mono">{item.date}</span>
+                    <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300">
                       {item.category}
                     </span>
                   </div>
-                  <h3 className="font-sans text-lg sm:text-[19px] font-semibold text-white group-hover:text-zinc-300 transition-colors line-clamp-2">
+                  <h3 className="font-sans text-lg sm:text-[19px] font-semibold text-white group-hover:text-zinc-200 transition-colors line-clamp-2 leading-snug">
                     {item.title}
                   </h3>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant font-light line-clamp-3">
+                  <p className="font-body-sm text-[13px] sm:text-[13.5px] text-zinc-400 font-light line-clamp-3 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-border-champagne-subtle flex items-center justify-between font-label-button text-label-button text-white uppercase">
-                  <span>Read Dispatch</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between font-label-button text-[12px] text-white uppercase tracking-wider">
+                  <span className="group-hover:text-[#A6A182] transition-colors">Read Dispatch</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 text-[#A6A182] transition-transform duration-300" />
                 </div>
               </div>
             </Link>
