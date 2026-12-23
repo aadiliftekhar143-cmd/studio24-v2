@@ -1,7 +1,8 @@
+import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
 function getAllowedAdminEmails(): string[] {
-  const envEmails = process.env.ADMIN_ALLOWED_EMAILS || 'amandangi950@gmail.com';
+  const envEmails = process.env.ADMIN_ALLOWED_EMAILS || '';
   return envEmails
     .split(',')
     .map((e) => e.trim().toLowerCase())
@@ -9,39 +10,49 @@ function getAllowedAdminEmails(): string[] {
 }
 
 export async function updateSession(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
-  const isAdminRoute = pathname.startsWith('/admin');
-  const isLoginPage = pathname === '/admin/login';
-  const isAdminApiRoute = pathname.startsWith('/api/admin');
-  const isAuthApiRoute = pathname.startsWith('/api/admin/auth');
-
-  // Fast-path: Check cookies locally (0ms, 0 external network requests)
-  const legacyCookie = request.cookies.get('studio24_admin_session');
+  let supabaseResponse = NextResponse.next({ request });
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabasePublishableKey =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const allowedEmails = getAllowedAdminEmails();
   let isAuthenticated = false;
 
-  if (legacyCookie?.value) {
+  if (supabaseUrl && supabasePublishableKey && allowedEmails.length > 0) {
     try {
-      const decoded = JSON.parse(Buffer.from(legacyCookie.value, 'base64').toString('utf-8'));
-      if (decoded.expiresAt && decoded.expiresAt > Date.now()) {
-        const allowed = getAllowedAdminEmails();
-        if (allowed.includes(decoded.email?.toLowerCase())) {
-          isAuthenticated = true;
-        }
-      }
+      const supabase = createServerClient(supabaseUrl, supabasePublishableKey, {
+        cookies: {
+          getAll() {
+            return request.cookies.getAll();
+          },
+          setAll(cookiesToSet) {
+            cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+            supabaseResponse = NextResponse.next({ request });
+            cookiesToSet.forEach(({ name, value, options }) =>
+              supabaseResponse.cookies.set(name, value, options)
+            );
+          },
+        },
+      });
+
+      // Verify the session directly with Supabase Auth (do not trust raw/unverified cookies)
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      isAuthenticated = Boolean(
+        user?.email && allowedEmails.includes(user.email.trim().toLowerCase())
+      );
     } catch {
       isAuthenticated = false;
     }
   }
 
-  // Check if Supabase auth cookie exists if legacy is not present
-  if (!isAuthenticated) {
-    const hasSupabaseToken = request.cookies.getAll().some(
-      (c) => c.name.startsWith('sb-') && c.name.endsWith('-auth-token')
-    );
-    if (hasSupabaseToken) {
-      isAuthenticated = true;
-    }
-  }
+  const pathname = request.nextUrl.pathname;
+  const isAdminRoute = pathname.startsWith('/admin');
+  const isLoginPage = pathname === '/admin/login';
+  const isAdminApiRoute = pathname.startsWith('/api/admin');
+  const isAuthApiRoute = pathname.startsWith('/api/admin/auth');
 
   // Protect Admin API routes
   if (isAdminApiRoute && !isAuthApiRoute) {
@@ -56,19 +67,25 @@ export async function updateSession(request: NextRequest) {
   // Protect Admin UI pages
   if (isAdminRoute) {
     if (!isLoginPage && !isAuthenticated) {
-      // Normal user trying to access admin pages -> redirect immediately to login (0ms)
       const url = request.nextUrl.clone();
       url.pathname = '/admin/login';
-      return NextResponse.redirect(url);
+      const redirectResponse = NextResponse.redirect(url);
+      supabaseResponse.cookies.getAll().forEach((cookie) => {
+        redirectResponse.cookies.set(cookie);
+      });
+      return redirectResponse;
     }
 
     if (isLoginPage && isAuthenticated) {
-      // Already authenticated admin trying to view login page -> redirect to dashboard (0ms)
       const url = request.nextUrl.clone();
       url.pathname = '/admin/dashboard';
-      return NextResponse.redirect(url);
+      const redirectResponse = NextResponse.redirect(url);
+      supabaseResponse.cookies.getAll().forEach((cookie) => {
+        redirectResponse.cookies.set(cookie);
+      });
+      return redirectResponse;
     }
   }
 
-  return NextResponse.next({ request });
+  return supabaseResponse;
 }
