@@ -21,7 +21,7 @@ export default function OverviewSection() {
 
         {/* Main Heading */}
         <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[42px] xl:text-[46px] leading-[1.22] sm:leading-[1.24] text-white tracking-tight font-semibold max-w-4xl mx-auto mb-4 sm:mb-6">
-          Best Interior Designers in Gomti Nagar, Lucknow – Studio24 by Shreya
+          We Are the Best Interior Designers in Lucknow and Across Uttar Pradesh
         </h2>
 
         {/* Descriptive Body Text */}
