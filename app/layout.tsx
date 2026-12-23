@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Studio24 by Shreya' }],
   metadataBase: new URL('https://studio24byshreya.com'),
   openGraph: {
-    title: 'Studio24 by Shreya | Haute Interior Architecture Lucknow',
+    title: 'Studio24 by Shreya | Best Interior Designer in Lucknow',
     description:
       'Transforming Spaces, Crafting Dreams. Turnkey residential and commercial interior architecture across Gomti Nagar, Lucknow.',
     url: 'https://studio24byshreya.com',
