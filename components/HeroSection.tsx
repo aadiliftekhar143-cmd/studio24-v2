@@ -38,7 +38,7 @@ export default function HeroSection() {
 
         {/* Hero Description */}
         <p className="font-sans font-light text-xs sm:text-sm md:text-base lg:text-[17px] text-[#c5c5cb] max-w-2xl mx-auto leading-relaxed mt-3 sm:mt-5 drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]">
-          Bespoke architectural sanctums, turnkey residential estates, and prestigious corporate ateliers across Gomti Nagar, Lucknow.
+          Luxury homes, turnkey interiors and corporate offices, designed and delivered in Lucknow and across Uttar Pradesh.
         </p>
 
         {/* Action CTAs: Single line on laptops and tabs, stacked on mobile */}

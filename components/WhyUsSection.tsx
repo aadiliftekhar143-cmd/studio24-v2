@@ -164,7 +164,7 @@ export default function WhyUsSection() {
           </div>
 
           <h2 className="font-sans text-2xl sm:text-4xl lg:text-[42px] xl:text-[46px] leading-[1.22] sm:leading-[1.24] text-white tracking-tight font-semibold mb-3 sm:mb-4">
-            Why We Are the Best Interior Designer Company in Gomti Nagar
+            Why We Are the Best Interior Designers in Lucknow and Across Uttar Pradesh
           </h2>
 
           <p className="text-[15px] sm:text-[17px] text-[#c5c5cb] font-light leading-relaxed">
