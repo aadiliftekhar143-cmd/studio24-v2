@@ -13,7 +13,7 @@ import {
   ExternalLink,
   Layers,
 } from 'lucide-react';
-import { Inquiry } from '@/lib/inquiries';
+import { Inquiry, getServiceSection } from '@/lib/inquiries';
 
 export default function AdminDashboardPage() {
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
@@ -55,20 +55,14 @@ export default function AdminDashboardPage() {
     'Design & 3D Consultation Only': 0,
     'Full Turnkey Commercial': 0,
     'Full Turnkey Hospitality': 0,
+    Others: 0,
     // Retired from the public form; kept so past inquiries stay in their own section
     'Modular Kitchen & Wardrobes': 0,
     'Commercial Office Atelier': 0,
   };
 
   inquiries.forEach((item) => {
-    for (const key of Object.keys(sectionCounts)) {
-      if (item.service?.toLowerCase().includes(key.toLowerCase())) {
-        sectionCounts[key]++;
-        return;
-      }
-    }
-    // Fallback if not matching standard keys
-    sectionCounts['Full Turnkey Residential']++;
+    sectionCounts[getServiceSection(item.service)]++;
   });
 
   return (

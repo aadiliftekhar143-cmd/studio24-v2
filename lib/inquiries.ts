@@ -8,6 +8,7 @@ export interface Inquiry {
   service: string;
   city: string | null;
   project_details: string | null;
+  property_config?: string | null;
   status: 'New' | 'In Progress' | 'Resolved';
   created_at: string;
   admin_notes?: string | null;
@@ -21,10 +22,20 @@ export const SERVICE_SECTIONS = [
   'Design & 3D Consultation Only',
   'Full Turnkey Commercial',
   'Full Turnkey Hospitality',
+  'Others',
   // Retired from the public form; kept so past inquiries stay in their own section
   'Modular Kitchen & Wardrobes',
   'Commercial Office Atelier',
 ] as const;
+
+/** The one section an inquiry belongs to. Custom ("Others: ...") and unknown services go to Others. */
+export function getServiceSection(service?: string | null): string {
+  const value = service?.toLowerCase() || '';
+  if (value.startsWith('others')) return 'Others';
+  return (
+    SERVICE_SECTIONS.find((s) => s !== 'All Sections' && value.includes(s.toLowerCase())) || 'Others'
+  );
+}
 
 export const INQUIRY_STATUSES = [
   'All',
@@ -55,7 +66,7 @@ export async function getInquiries(params?: {
 
     if (params?.search) {
       const s = params.search.trim();
-      query = query.or(`full_name.ilike.%${s}%,phone.ilike.%${s}%,city.ilike.%${s}%,project_details.ilike.%${s}%`);
+      query = query.or(`full_name.ilike.%${s}%,phone.ilike.%${s}%,city.ilike.%${s}%,property_config.ilike.%${s}%,project_details.ilike.%${s}%`);
     }
 
     if (params?.limit) {
@@ -102,11 +113,6 @@ export async function createInquiry(payload: {
   locationBudget?: string;
   notes?: string;
 }) {
-  const details = [
-    payload.propertyConfig ? `Config: ${payload.propertyConfig}` : null,
-    payload.notes ? `Notes: ${payload.notes}` : null,
-  ].filter(Boolean).join(' | ');
-
   const { data, error } = await supabaseAdmin
     .from('queries')
     .insert([
@@ -116,7 +122,8 @@ export async function createInquiry(payload: {
         email: payload.email || null,
         service: payload.serviceType,
         city: payload.locationBudget || null,
-        project_details: details || null,
+        property_config: payload.propertyConfig || null,
+        project_details: payload.notes || null,
         status: 'New',
       },
     ])

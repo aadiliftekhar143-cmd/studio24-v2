@@ -2,16 +2,29 @@
 
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import {
+  CUSTOM_TEXT_MAX,
+  CUSTOM_TEXT_MIN,
+  DEFAULT_SERVICE,
+  OTHERS,
+  SERVICE_CONFIGS,
+  SERVICE_TYPES,
+  resolveProjectSelection,
+} from '@/lib/consultationOptions';
+
+const EMPTY_FORM = {
+  fullName: '',
+  phone: '',
+  serviceType: DEFAULT_SERVICE,
+  serviceTypeOther: '',
+  propertyConfig: '',
+  propertyConfigOther: '',
+  locationBudget: '',
+  notes: '',
+};
 
 export default function ConsultationSection() {
-  const [formData, setFormData] = useState({
-    fullName: '',
-    phone: '',
-    serviceType: 'Full Turnkey Residential',
-    propertyConfig: '3BHK Apartment (1,500 - 2,400 sq.ft)',
-    locationBudget: '',
-    notes: '',
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -20,7 +33,13 @@ export default function ConsultationSection() {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+      // Each service has its own configuration list, so a new service clears the old choice
+      ...(name === 'serviceType' && { serviceTypeOther: '', propertyConfig: '', propertyConfigOther: '' }),
+    }));
     if (status === 'error') setStatus('idle');
   };
 
@@ -38,6 +57,13 @@ export default function ConsultationSection() {
     if (!cleanPhone || cleanPhone.length < 10) {
       setStatus('error');
       setErrorMessage('Please enter a valid 10-digit phone number.');
+      return;
+    }
+
+    const selection = resolveProjectSelection(formData);
+    if (!selection.ok) {
+      setStatus('error');
+      setErrorMessage(selection.error);
       return;
     }
 
@@ -59,14 +85,7 @@ export default function ConsultationSection() {
 
       setSuccessData(result.data);
       setStatus('success');
-      setFormData({
-        fullName: '',
-        phone: '',
-        serviceType: 'Full Turnkey Residential',
-        propertyConfig: '3BHK Apartment (1,500 - 2,400 sq.ft)',
-        locationBudget: '',
-        notes: '',
-      });
+      setFormData(EMPTY_FORM);
     } catch (err: unknown) {
       setStatus('error');
       setErrorMessage(
@@ -74,6 +93,10 @@ export default function ConsultationSection() {
       );
     }
   };
+
+  const configOptions = SERVICE_CONFIGS[formData.serviceType];
+  const customInputClass =
+    'w-full bg-transparent border-b border-white/20 focus:border-white py-2.5 text-white text-base md:text-body-md focus:outline-none placeholder:text-zinc-500 transition-colors';
 
   return (
     <section id="consultation-booking" className="w-full bg-transparent py-14 sm:py-20 md:py-28 relative">
@@ -184,13 +207,6 @@ export default function ConsultationSection() {
               </div>
             ) : (
               <form className="space-y-6" id="consultation-form" onSubmit={handleSubmit}>
-                {status === 'error' && (
-                  <div className="p-3 bg-red-950/40 border border-red-500/30 text-red-200 text-xs flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>{errorMessage}</span>
-                  </div>
-                )}
-
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
                   <div className="flex flex-col gap-1.5">
                     <label
@@ -245,25 +261,26 @@ export default function ConsultationSection() {
                       onChange={handleChange}
                       className="w-full bg-surface-charcoal border-b border-white/20 focus:border-white py-2.5 text-white text-base md:text-body-md focus:outline-none transition-colors"
                     >
-                      <option className="bg-surface-noir" value="Full Turnkey Residential">
-                        Full Turnkey Residential
-                      </option>
-                      <option className="bg-surface-noir" value="Commercial Office Space Consultation">
-                        Commercial Office Space Consultation
-                      </option>
-                      <option className="bg-surface-noir" value="Complete Home Renovation">
-                        Complete Home Renovation
-                      </option>
-                      <option className="bg-surface-noir" value="Design & 3D Consultation Only">
-                        Design &amp; 3D Consultation Only
-                      </option>
-                      <option className="bg-surface-noir" value="Full Turnkey Commercial">
-                        Full Turnkey Commercial
-                      </option>
-                      <option className="bg-surface-noir" value="Full Turnkey Hospitality">
-                        Full Turnkey Hospitality
-                      </option>
+                      {SERVICE_TYPES.map((option) => (
+                        <option key={option} className="bg-surface-noir" value={option}>
+                          {option}
+                        </option>
+                      ))}
                     </select>
+                    {formData.serviceType === OTHERS && (
+                      <input
+                        name="serviceTypeOther"
+                        aria-label="Describe the service you need"
+                        value={formData.serviceTypeOther}
+                        onChange={handleChange}
+                        className={customInputClass}
+                        placeholder="Type the service you need"
+                        minLength={CUSTOM_TEXT_MIN}
+                        maxLength={CUSTOM_TEXT_MAX}
+                        required
+                        type="text"
+                      />
+                    )}
                   </div>
 
                   <div className="flex flex-col gap-1.5">
@@ -273,29 +290,40 @@ export default function ConsultationSection() {
                     >
                       Property Configuration *
                     </label>
-                    <select
-                      id="propertyConfig"
-                      name="propertyConfig"
-                      value={formData.propertyConfig}
-                      onChange={handleChange}
-                      className="w-full bg-surface-charcoal border-b border-white/20 focus:border-white py-2.5 text-white text-base md:text-body-md focus:outline-none transition-colors"
-                    >
-                      <option className="bg-surface-noir" value="3BHK Apartment (1,500 - 2,400 sq.ft)">
-                        3BHK Apartment (1,500 - 2,400 sq.ft)
-                      </option>
-                      <option className="bg-surface-noir" value="2BHK Apartment (900 - 1,400 sq.ft)">
-                        2BHK Apartment (900 - 1,400 sq.ft)
-                      </option>
-                      <option className="bg-surface-noir" value="Luxury Duplex / Penthouse (3,000+ sq.ft)">
-                        Luxury Duplex / Penthouse (3,000+ sq.ft)
-                      </option>
-                      <option className="bg-surface-noir" value="Independent Villa / Bungalow">
-                        Independent Villa / Bungalow
-                      </option>
-                      <option className="bg-surface-noir" value="Commercial Corporate Space">
-                        Commercial Corporate Space
-                      </option>
-                    </select>
+                    {configOptions.length > 0 && (
+                      <select
+                        id="propertyConfig"
+                        name="propertyConfig"
+                        value={formData.propertyConfig}
+                        onChange={handleChange}
+                        required
+                        className="w-full bg-surface-charcoal border-b border-white/20 focus:border-white py-2.5 text-white text-base md:text-body-md focus:outline-none transition-colors"
+                      >
+                        <option className="bg-surface-noir" value="" disabled>
+                          Select an option
+                        </option>
+                        {configOptions.map((option) => (
+                          <option key={option} className="bg-surface-noir" value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                    {(configOptions.length === 0 || formData.propertyConfig === OTHERS) && (
+                      <input
+                        id={configOptions.length === 0 ? 'propertyConfig' : undefined}
+                        name="propertyConfigOther"
+                        aria-label="Describe your property"
+                        value={formData.propertyConfigOther}
+                        onChange={handleChange}
+                        className={customInputClass}
+                        placeholder="Type your property or space"
+                        minLength={CUSTOM_TEXT_MIN}
+                        maxLength={CUSTOM_TEXT_MAX}
+                        required
+                        type="text"
+                      />
+                    )}
                   </div>
                 </div>
 
@@ -334,6 +362,13 @@ export default function ConsultationSection() {
                     rows={3}
                   />
                 </div>
+
+                {status === 'error' && (
+                  <div role="alert" className="p-3 bg-red-950/40 border border-red-500/30 text-red-200 text-xs flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
 
                 <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
                   <button

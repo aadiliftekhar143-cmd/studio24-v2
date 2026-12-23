@@ -17,7 +17,7 @@ import {
   AlertCircle,
   FileSpreadsheet,
 } from 'lucide-react';
-import { Inquiry, SERVICE_SECTIONS, INQUIRY_STATUSES } from '@/lib/inquiries';
+import { Inquiry, SERVICE_SECTIONS, INQUIRY_STATUSES, getServiceSection } from '@/lib/inquiries';
 
 export default function AdminInquiriesPage() {
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
@@ -104,11 +104,7 @@ export default function AdminInquiriesPage() {
     });
 
     inquiries.forEach((item) => {
-      for (const section of SERVICE_SECTIONS) {
-        if (section !== 'All Sections' && item.service?.toLowerCase().includes(section.toLowerCase())) {
-          counts[section] = (counts[section] || 0) + 1;
-        }
-      }
+      counts[getServiceSection(item.service)]++;
     });
     return counts;
   }, [inquiries]);
@@ -117,10 +113,7 @@ export default function AdminInquiriesPage() {
   const filteredInquiries = useMemo(() => {
     return inquiries.filter((item) => {
       // Section check
-      if (
-        activeSection !== 'All Sections' &&
-        !item.service?.toLowerCase().includes(activeSection.toLowerCase())
-      ) {
+      if (activeSection !== 'All Sections' && getServiceSection(item.service) !== activeSection) {
         return false;
       }
 
@@ -136,7 +129,8 @@ export default function AdminInquiriesPage() {
         const matchesPhone = item.phone?.toLowerCase().includes(q);
         const matchesCity = item.city?.toLowerCase().includes(q);
         const matchesDetails = item.project_details?.toLowerCase().includes(q);
-        if (!matchesName && !matchesPhone && !matchesCity && !matchesDetails) {
+        const matchesConfig = item.property_config?.toLowerCase().includes(q);
+        if (!matchesName && !matchesPhone && !matchesCity && !matchesDetails && !matchesConfig) {
           return false;
         }
       }
@@ -149,13 +143,14 @@ export default function AdminInquiriesPage() {
   const exportToCSV = () => {
     if (filteredInquiries.length === 0) return;
 
-    const headers = ['ID', 'Full Name', 'Phone', 'Email', 'Service Section', 'Location / Budget', 'Project Details', 'Status', 'Date'];
+    const headers = ['ID', 'Full Name', 'Phone', 'Email', 'Service Section', 'Property Configuration', 'Location / Budget', 'Project Details', 'Status', 'Date'];
     const rows = filteredInquiries.map((i) => [
       i.id,
       `"${i.full_name?.replace(/"/g, '""') || ''}"`,
       `"${i.phone || ''}"`,
       `"${i.email || ''}"`,
       `"${i.service?.replace(/"/g, '""') || ''}"`,
+      `"${i.property_config?.replace(/"/g, '""') || ''}"`,
       `"${i.city?.replace(/"/g, '""') || ''}"`,
       `"${i.project_details?.replace(/"/g, '""') || ''}"`,
       `"${i.status}"`,
@@ -335,6 +330,9 @@ export default function AdminInquiriesPage() {
                       <span className="inline-block px-2.5 py-1 bg-[#18181c] border border-white/10 text-white font-medium text-[11px]">
                         {inquiry.service}
                       </span>
+                      {inquiry.property_config && (
+                        <div className="mt-1 text-[11px] text-zinc-400">{inquiry.property_config}</div>
+                      )}
                     </td>
 
                     {/* Location */}
@@ -461,6 +459,13 @@ export default function AdminInquiriesPage() {
                 <span className="text-zinc-400 font-mono uppercase text-[10px]">Service Section</span>
                 <div className="text-white font-medium">{selectedInquiry.service}</div>
               </div>
+
+              {selectedInquiry.property_config && (
+                <div className="p-3 bg-[#18181b] border border-white/5 space-y-1">
+                  <span className="text-zinc-400 font-mono uppercase text-[10px]">Property Configuration</span>
+                  <div className="text-white font-medium">{selectedInquiry.property_config}</div>
+                </div>
+              )}
 
               <div className="p-3 bg-[#18181b] border border-white/5 space-y-1 sm:col-span-2">
                 <span className="text-zinc-400 font-mono uppercase text-[10px]">Location &amp; Budget Vision</span>

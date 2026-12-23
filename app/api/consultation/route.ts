@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { resolveProjectSelection } from '@/lib/consultationOptions';
 
 // Simple in-memory rate limiter for serverless environment
 const requestLog = new Map<string, { count: number; timestamp: number }>();
@@ -31,7 +32,7 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { fullName, phone, serviceType, propertyConfig, locationBudget, notes } = body;
+    const { fullName, phone, locationBudget, notes } = body;
 
     // Validate Full Name
     if (!fullName || typeof fullName !== 'string' || fullName.trim().length < 2 || fullName.trim().length > 100) {
@@ -51,12 +52,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Validate the linked service type / property configuration, including custom "Others" text
+    const selection = resolveProjectSelection(body);
+    if (!selection.ok) {
+      return NextResponse.json({ success: false, error: selection.error }, { status: 400 });
+    }
+
     // Validated payload ready for CRM / Email / DB integration
     const sanitizedData = {
       fullName: sanitizeInput(fullName),
       phone: sanitizeInput(phone),
-      serviceType: sanitizeInput(serviceType || 'Full Turnkey Residential'),
-      propertyConfig: sanitizeInput(propertyConfig || '3BHK Apartment (1,500 - 2,400 sq.ft)'),
+      serviceType: selection.serviceType,
+      propertyConfig: selection.propertyConfig,
       locationBudget: sanitizeInput(locationBudget || ''),
       notes: sanitizeInput(notes || ''),
       submittedAt: new Date().toISOString(),
