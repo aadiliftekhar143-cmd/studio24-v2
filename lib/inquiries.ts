@@ -16,10 +16,14 @@ export interface Inquiry {
 export const SERVICE_SECTIONS = [
   'All Sections',
   'Full Turnkey Residential',
-  'Modular Kitchen & Wardrobes',
-  'Commercial Office Atelier',
+  'Commercial Office Space Consultation',
   'Complete Home Renovation',
   'Design & 3D Consultation Only',
+  'Full Turnkey Commercial',
+  'Full Turnkey Hospitality',
+  // Retired from the public form; kept so past inquiries stay in their own section
+  'Modular Kitchen & Wardrobes',
+  'Commercial Office Atelier',
 ] as const;
 
 export const INQUIRY_STATUSES = [

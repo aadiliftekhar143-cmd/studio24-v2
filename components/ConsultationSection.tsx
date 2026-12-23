@@ -248,17 +248,20 @@ export default function ConsultationSection() {
                       <option className="bg-surface-noir" value="Full Turnkey Residential">
                         Full Turnkey Residential
                       </option>
-                      <option className="bg-surface-noir" value="Modular Kitchen & Wardrobes">
-                        Modular Kitchen &amp; Wardrobes
-                      </option>
-                      <option className="bg-surface-noir" value="Commercial Office Atelier">
-                        Commercial Office Atelier
+                      <option className="bg-surface-noir" value="Commercial Office Space Consultation">
+                        Commercial Office Space Consultation
                       </option>
                       <option className="bg-surface-noir" value="Complete Home Renovation">
                         Complete Home Renovation
                       </option>
                       <option className="bg-surface-noir" value="Design & 3D Consultation Only">
                         Design &amp; 3D Consultation Only
+                      </option>
+                      <option className="bg-surface-noir" value="Full Turnkey Commercial">
+                        Full Turnkey Commercial
+                      </option>
+                      <option className="bg-surface-noir" value="Full Turnkey Hospitality">
+                        Full Turnkey Hospitality
                       </option>
                     </select>
                   </div>

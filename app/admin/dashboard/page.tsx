@@ -50,10 +50,14 @@ export default function AdminDashboardPage() {
   // Group by service section
   const sectionCounts: Record<string, number> = {
     'Full Turnkey Residential': 0,
-    'Modular Kitchen & Wardrobes': 0,
-    'Commercial Office Atelier': 0,
+    'Commercial Office Space Consultation': 0,
     'Complete Home Renovation': 0,
     'Design & 3D Consultation Only': 0,
+    'Full Turnkey Commercial': 0,
+    'Full Turnkey Hospitality': 0,
+    // Retired from the public form; kept so past inquiries stay in their own section
+    'Modular Kitchen & Wardrobes': 0,
+    'Commercial Office Atelier': 0,
   };
 
   inquiries.forEach((item) => {
