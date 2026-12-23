@@ -91,7 +91,7 @@ export default function Footer() {
             <div className="flex items-center justify-center gap-3 mb-6">
               {/* Facebook */}
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/Studio24byShreya/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Studio24 Facebook"
@@ -104,7 +104,7 @@ export default function Footer() {
 
               {/* Instagram */}
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/studio24byshreya/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Studio24 Instagram"
@@ -115,22 +115,9 @@ export default function Footer() {
                 </svg>
               </a>
 
-              {/* YouTube */}
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Studio24 YouTube"
-                className="w-11 h-11 sm:w-9 sm:h-9 min-w-[44px] sm:min-w-0 min-h-[44px] sm:min-h-0 rounded-full bg-[#242428] hover:bg-primary text-white hover:text-black flex items-center justify-center transition-all duration-300"
-              >
-                <svg className="w-4 h-4 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                </svg>
-              </a>
-
               {/* Pinterest */}
               <a
-                href="https://pinterest.com"
+                href="https://in.pinterest.com/bestinteriordesignerlucknow/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Studio24 Pinterest"
